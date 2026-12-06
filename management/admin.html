@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATG｜營運後台</title><link rel="stylesheet" href="/admin/style.css"><script src="/admin/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/admin/">✦ ATG <span>營運後台</span></a><nav><a id="siteLink" href="https://atg-demo-site.onrender.com/" target="_blank" rel="noopener noreferrer">查看網站</a><button id="logout" class="quiet" hidden>登出</button></nav></header>
+<main>
+<section id="auth" class="login" hidden>
+<div class="eyebrow">SITE MANAGEMENT</div><h1 id="authTitle">管理員登入</h1><p id="authHint">登入後管理網站的代碼設定。</p>
+<form id="authForm"><label id="tokenLabel" hidden>後台啟用碼<input id="token" type="password" autocomplete="off"></label><label>管理員密碼<input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="256" required></label><label id="confirmLabel" hidden>再次輸入密碼<input id="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label><button class="primary" id="loginButton">登入後台</button></form>
+</section>
+<section id="dashboard" hidden>
+<div class="heading"><div><div class="eyebrow">SITE MANAGEMENT</div><h1>網站代碼設定</h1><p>管理追蹤碼、樣式與網站整合代碼。</p></div><span id="publishedAt" class="badge">尚未發佈</span></div>
+<div class="layout"><div>
+<section class="panel"><div class="section-title"><h2>插入位置</h2><span id="dirty" class="muted">已載入設定</span></div><p class="note">代碼會套用到公開網站。先儲存草稿、檢查預覽，再發佈生效。</p><p class="note">每個欄位上限 64 KB；代碼只會在啟用時執行。</p>
+<div class="slot"><div class="slot-heading"><label for="head">Head 代碼 <code>&lt;/head&gt; 前</code></label><label class="toggle"><input type="checkbox" id="head_enabled">啟用</label></div><p>分析追蹤、驗證標籤、自訂樣式等。</p><textarea id="head" spellcheck="false" placeholder="貼上完整的 HTML 標籤，例如 &lt;meta ...&gt;、&lt;style&gt; 或 &lt;script&gt;"></textarea></div>
+<div class="slot"><div class="slot-heading"><label for="body_start">Body 開頭 <code>&lt;body&gt; 後</code></label><label class="toggle"><input type="checkbox" id="body_start_enabled">啟用</label></div><p>需要放在頁面開頭的整合代碼。</p><textarea id="body_start" spellcheck="false" placeholder="貼上完整代碼"></textarea></div>
+<div class="slot"><div class="slot-heading"><label for="body_end">Body 結尾 <code>&lt;/body&gt; 前</code></label><label class="toggle"><input type="checkbox" id="body_end_enabled">啟用</label></div><p>客服工具、頁尾元件等代碼。</p><textarea id="body_end" spellcheck="false" placeholder="貼上完整代碼"></textarea></div>
+<div class="actions"><button id="save" class="secondary">儲存草稿</button><button id="preview" class="secondary">預覽代碼</button><button id="publish" class="primary">發佈設定</button></div></section>
+<section id="previewPanel" class="panel" hidden><div class="section-title"><h2>代碼預覽</h2><button id="closePreview" class="quiet">關閉預覽</button></div><p class="note">隔離預覽僅檢查插入代碼；完整網站效果請在發佈後查看。</p><iframe id="previewFrame" title="隔離代碼預覽" sandbox="allow-scripts"></iframe></section>
+</div><aside>
+<section class="panel"><h2>發佈狀態</h2><p id="liveState">尚未啟用自訂代碼</p><button id="reload" class="secondary full">重新載入設定</button><button id="disable" class="quiet full danger">停用所有已發佈代碼</button></section>
+<section class="panel"><h2>發佈紀錄</h2><p class="note">最多保留 20 個版本。還原只會載入草稿，確認後再發佈。</p><div id="history" class="history"></div></section>
+<section class="panel"><h2>使用提醒</h2><p class="note">HTML 標準沒有位於 head 與 body 之外的代碼區，因此提供以上三個有效插入位置。</p><p class="note">管理員登入資訊不會提供給公開網站；預覽在隔離框架中執行。</p></section>
+</aside></div>
+</section>
+<div id="message" role="status" aria-live="polite" hidden></div>
+<dialog id="publishDialog"><h2>發佈目前設定？</h2><p>啟用的代碼會在訪客下次載入網站時執行。</p><div class="actions"><button id="cancelPublish" class="secondary">取消</button><button id="confirmPublish" class="primary">確認發佈</button></div></dialog>
+</main><footer>ATG · 網站管理</footer>
+</body></html>
